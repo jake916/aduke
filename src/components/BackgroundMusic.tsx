@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function BackgroundMusic() {
     const [isPlaying, setIsPlaying] = useState(false);
@@ -54,7 +55,22 @@ export default function BackgroundMusic() {
     };
 
     return (
-        <div className="fixed bottom-4 right-4 z-50">
+        <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
+            <AnimatePresence>
+                {!isPlaying && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.8 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 10, scale: 0.8 }}
+                        className="bg-white/90 dark:bg-black/90 backdrop-blur text-rose-500 px-4 py-2 rounded-2xl shadow-xl border border-rose-100 dark:border-rose-900 flex items-center gap-2 cursor-pointer hover:scale-105 transition-transform"
+                        onClick={togglePlay}
+                    >
+                        <span className="font-playfair font-medium">Play me</span>
+                        <span className="animate-bounce">🎵</span>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
             <audio
                 ref={audioRef}
                 src="/Love_Someone_-_Lukas_Graham_Timothy_Loo_(mp3.pm).mp3"
